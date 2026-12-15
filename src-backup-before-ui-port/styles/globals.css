@@ -1,0 +1,144 @@
+/* Pretendard Variable — 번들 동봉 (SIL Open Font License 1.1)
+   https://github.com/orioncactus/pretendard
+   배너 타이포 수치(86px / 자간 -5% 등)가 이 폰트 메트릭 기준이라
+   CDN 에 의존하지 않고 같은 출처에서 서빙한다.
+
+   format 은 반드시 woff2 로 적는다 (woff2-variations 아님).
+   html-to-image 의 preferredFontFormat 이 format() 문자열을 **정확히 비교**해서,
+   다르면 src 선언 전체를 지워 버린다 → Export 가 조용히 폴백 폰트로 렌더된다.
+   가변 축(font-weight: 45 920)은 format 표기와 무관하게 그대로 동작한다. */
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/PretendardVariable.woff2') format('woff2');
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* 포인트 컬러 — 연한 퍼플 (레퍼런스 빌더 톤) */
+  --color-primary: #8B5CF6;
+  --color-primary-light: #F4F0FF;
+  --color-primary-hover: #7C4CEB;
+
+  --color-surface: #F7F7F9;
+  --color-card: #FFFFFF;
+  --color-border: #EBECF0;
+  --color-border-strong: #DCDDE3;
+
+  --color-text-primary: #1A1A1F;
+  --color-text-secondary: #5F6270;
+  --color-text-muted: #9A9DA8;
+
+  --color-success: #22A06B;
+  --color-tag-bg: #F1F1F4;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-card: 0 1px 2px rgba(20, 20, 30, 0.06);
+  --shadow-preview: 0 6px 24px rgba(20, 20, 30, 0.1);
+  --shadow-pop: 0 10px 30px rgba(20, 20, 30, 0.14);
+  --shadow-toast: 0 6px 18px rgba(34, 160, 107, 0.28);
+
+  --font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
+
+  --header-height: 60px;
+  --sidebar-width: 328px;
+  --history-height: 190px;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font-family);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+input, textarea, button, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+button {
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* 슬라이더 — 포인트 컬러 통일 */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-border-strong);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 1px 3px rgba(20, 20, 30, 0.18);
+  cursor: pointer;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #DDDEE4;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C6C8D0;
+  background-clip: content-box;
+}
+
+/* 투명 배경 확인용 체커 — 배경을 지정하지 않았을 때만 쓴다 */
+.preview-checker {
+  background-image:
+    linear-gradient(45deg, #EAEAEE 25%, transparent 25%),
+    linear-gradient(-45deg, #EAEAEE 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #EAEAEE 75%),
+    linear-gradient(-45deg, transparent 75%, #EAEAEE 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}

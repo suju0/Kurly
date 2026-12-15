@@ -1,0 +1,38 @@
+<svg width="618" height="300" viewBox="0 0 618 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="618" height="300" fill="#F4F5F7"/>
+  <rect x="16" y="16" width="586" height="268" rx="14" fill="#FFFFFF" stroke="#E8E9EC"/>
+
+  <!-- prompt -->
+  <rect x="40" y="40" width="538" height="38" rx="19" fill="#F7F8FA" stroke="#E8E9EC"/>
+  <text x="62" y="64" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="9.5" fill="#46494F">slot-system.md 기준으로 웹·앱 지면 배너 8종 만들어줘</text>
+  <circle cx="556" cy="59" r="13" fill="#5F0080"/>
+  <path d="M551 59 h9 M556 55 l4 4 l-4 4" stroke="#FFFFFF" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- step 1 -->
+  <path d="M48 106 l3 3 l6 -6.5" stroke="#C0C4CC" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="74" y="110" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" fill="#1A1C20">규칙 파일을 읽었습니다</text>
+  <rect x="528" y="97" width="38" height="18" rx="9" fill="#F2F3F5"/>
+  <text x="547" y="109" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="8.5" fill="#8A9099">완료</text>
+  <line x1="40" y1="132" x2="578" y2="132" stroke="#F0F1F3"/>
+
+  <!-- step 2 -->
+  <path d="M48 156 l3 3 l6 -6.5" stroke="#C0C4CC" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="74" y="156" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" fill="#1A1C20">가드레일 4종을 생성했습니다</text>
+  <text x="74" y="173" font-family="'JetBrains Mono', Consolas, monospace" font-size="9" fill="#A8ADB5">sizes · layouts · themes · slotGeometry</text>
+  <rect x="528" y="146" width="38" height="18" rx="9" fill="#F2F3F5"/>
+  <text x="547" y="158" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="8.5" fill="#8A9099">완료</text>
+  <line x1="40" y1="190" x2="578" y2="190" stroke="#F0F1F3"/>
+
+  <!-- step 3 -->
+  <path d="M48 214 l3 3 l6 -6.5" stroke="#5F0080" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="74" y="214" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" fill="#1A1C20">웹·앱 지면 배너 8종을 생성했습니다</text>
+  <text x="74" y="231" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="9" fill="#A8ADB5">PNG · JPG · 일괄 ZIP 추출</text>
+  <rect x="528" y="204" width="38" height="18" rx="9" fill="#F6EFFA"/>
+  <text x="547" y="216" text-anchor="middle" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="8.5" fill="#5F0080">완료</text>
+  <line x1="40" y1="248" x2="578" y2="248" stroke="#F0F1F3"/>
+
+  <!-- summary -->
+  <text x="40" y="270" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="9.5" fill="#A8ADB5">프롬프트 1회</text>
+  <text x="112" y="270" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="9.5" fill="#A8ADB5">·</text>
+  <text x="124" y="270" font-family="Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="9.5" fill="#5F0080">8종 추출</text>
+</svg>

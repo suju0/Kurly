@@ -1,0 +1,77 @@
+/* ──────────────────────────────────────────────────────────────
+   모션 토큰 — event.wanted.co.kr/ax_product_design 에서 추출
+   ────────────────────────────────────────────────────────────── */
+:root{
+  --e-reveal: cubic-bezier(.22,.61,.36,1);
+  --e-over:   cubic-bezier(.34,1.2,.64,1);
+  --d-enter:  .45s;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:#E9EAEE;
+  font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+#stage{
+  width:1920px;height:1080px;
+  transform-origin:center center;
+  background:#fff;
+  box-shadow:0 24px 80px rgba(0,0,0,.18);
+  position:relative;
+}
+#stage svg{display:block;width:1920px;height:1080px}
+
+#bar{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
+  display:flex;gap:8px;align-items:center;z-index:10;
+  background:rgba(20,20,24,.86);color:#fff;
+  padding:8px 10px;border-radius:12px;
+  font-size:12px;letter-spacing:-.01em;
+  box-shadow:0 8px 28px rgba(0,0,0,.28);
+  backdrop-filter:blur(8px);
+}
+#bar button{font:inherit;color:#fff;background:#5F0080;border:0;padding:6px 14px;border-radius:8px;cursor:pointer}
+#bar button.ghost{background:rgba(255,255,255,.14)}
+#bar button:hover{filter:brightness(1.15)}
+#bar label{display:flex;align-items:center;gap:5px;opacity:.75;cursor:pointer;padding-left:4px}
+#bar span{opacity:.55;padding:0 4px}
+
+/* ──────────────────────────────────────────────────────────────
+   키프레임 — 레퍼런스의 @keyframes 를 그대로 옮김
+   ────────────────────────────────────────────────────────────── */
+@keyframes fadeUp   {from{opacity:0;transform:translateY(8px)}  to{opacity:1;transform:none}}
+@keyframes riseUp   {from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none}}
+@keyframes wfLine   {from{transform:scaleX(0)} to{transform:scaleX(1)}}
+@keyframes mkRiseY  {from{transform:scaleY(0)} to{transform:scaleY(1)}}
+@keyframes arrowPulse{0%,100%{transform:translateX(0);opacity:.75} 50%{transform:translateX(3px);opacity:1}}
+@keyframes mkFloatY {0%,100%{transform:translateY(0);opacity:.75} 50%{transform:translateY(-3px);opacity:1}}
+
+/* SVG 요소는 fill-box 기준으로 변형해야 제자리에서 커진다 */
+#stage [class*="m-"]{transform-box:fill-box;transform-origin:center}
+
+.m-up    {animation:fadeUp var(--d-enter) ease both var(--d)}
+
+/* ⚠ 아래 규칙들은 위의 #stage 규칙과 같은 특정도여야 한다.
+   `.m-wipe{...}` 로만 쓰면 ID 선택자인 위 규칙에 져서
+   transform-origin 이 center 로 남고, 와이프가 "가운데부터" 퍼진다. */
+#stage .m-wipe {animation:mkRiseY var(--w,1s) steps(var(--n,7), jump-start) both var(--d);
+                transform-origin:top left}
+#stage .m-growx{animation:wfLine .5s ease-out both var(--d);
+                transform-origin:left center}
+
+/* 아래서 위로 떠오르며 노출 — 입력 바처럼 "값이 들어온다"를 보여줄 때 */
+#stage .m-rise {animation:riseUp .55s var(--e-reveal) both var(--d)}
+
+/* 루프 — 영역당 1개 (레퍼런스 규칙) */
+#stage .m-pulse{animation:arrowPulse 1.6s ease-in-out infinite var(--d);transform-origin:left center}
+#stage .m-float{animation:mkFloatY 1.8s ease-in-out infinite var(--d)}
+
+#stage.idle  [class*="m-"]{animation:none !important;opacity:0}
+#stage.still [class*="m-"]{animation:none !important;opacity:1 !important;transform:none !important}
+
+@media (prefers-reduced-motion: reduce){
+  #stage [class*="m-"]{animation:none !important;opacity:1 !important;transform:none !important}
+}

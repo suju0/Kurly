@@ -1,0 +1,212 @@
+/* Pretendard Variable — 번들 동봉 (SIL Open Font License 1.1)
+   https://github.com/orioncactus/pretendard
+   배너 타이포 수치(86px / 자간 -5% 등)가 이 폰트 메트릭 기준이라
+   CDN 에 의존하지 않고 같은 출처에서 서빙한다.
+
+   format 은 반드시 woff2 로 적는다 (woff2-variations 아님).
+   html-to-image 의 preferredFontFormat 이 format() 문자열을 **정확히 비교**해서,
+   다르면 src 선언 전체를 지워 버린다 → Export 가 조용히 폴백 폰트로 렌더된다.
+   가변 축(font-weight: 45 920)은 format 표기와 무관하게 그대로 동작한다. */
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('../assets/fonts/PretendardVariable.woff2') format('woff2');
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* 포인트 컬러 — 연한 퍼플 (레퍼런스 빌더 톤)
+     흰 바탕 위 #8B5CF6 는 대비 3.9:1 이라 글자색으로는 모자란다. 그래서 역할을 나눈다.
+     - primary       : 채움 · 테두리 · 토글 · 포커스 링
+     - primary-light : 선택 상태의 연한 바탕
+     - primary-hover : 눌림/호버
+     - primary-text  : 흰/연보라 바탕 위의 보라 글자 (흰 바탕 6.5:1)
+     - on-primary    : primary 채움 버튼의 글자 */
+  --color-primary: #8B5CF6;
+  --color-primary-light: #F4F0FF;
+  --color-primary-hover: #7C4CEB;
+  --color-primary-text: #6D28D9;
+  --color-on-primary: #FFFFFF;
+
+  --color-surface: #F7F7F9;
+  /* 우측 패널의 입력칸·세그먼트 트랙 — 테두리 없이 회색 면으로 구분한다 */
+  --color-surface-strong: #F7F7F9;
+  --color-card: #FFFFFF;
+  --color-border: #EBECF0;
+  --color-border-strong: #DCDDE3;
+
+  --color-text-primary: #1A1A1F;
+  --color-text-secondary: #5F6270;
+  --color-text-muted: #9A9DA8;
+
+  --color-success: #22A06B;
+  --color-tag-bg: #F1F1F4;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* 세그먼트 선택 알약 등에 쓰는 elevation — 몽타주 빌더와 같은 값 */
+  --shadow-card: 0px 1px 2px -1px #1717171A;
+  --shadow-preview: 0 6px 24px rgba(20, 20, 30, 0.1);
+  --shadow-pop: 0 10px 30px rgba(20, 20, 30, 0.14);
+  --shadow-toast: 0 6px 18px rgba(34, 160, 107, 0.28);
+
+  --font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
+
+  /* 컨트롤 높이 · 타이포 — 몽타주 빌더와 같은 수치 */
+  --control-height-sm: 32px;
+  --control-height-lg: 48px;
+  --panel-gutter: 20px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --control-height-md: 40px;
+  --font-label1-size: 14px;
+  --font-label1-line: 20px;
+  --font-label1-ls: 0.0145em;
+  --font-label2-size: 13px;
+  --font-label2-line: 18px;
+  --font-label2-ls: 0.0194em;
+  --font-caption1-size: 12px;
+  --font-caption1-line: 16px;
+  --font-caption1-ls: 0.0252em;
+  --font-caption2-size: 11px;
+  --font-caption2-line: 14px;
+  --font-caption2-ls: 0.0311em;
+  --font-headline2-size: 17px;
+  --font-headline2-line: 24px;
+  --font-headline2-ls: 0em;
+  --font-heading2-size: 20px;
+  --font-heading2-line: 28px;
+  --font-heading2-ls: -0.012em;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+
+  /* 중립 면·비활성 — 브랜드색이 아니라 그대로 가져온다 */
+  /* 컨트롤 바탕(입력칸·세그먼트 트랙) — 몽타주는 반투명 회색을 쓰지만
+     컬리는 원래의 불투명 회색을 유지한다 */
+  --color-fill: #F7F7F9;
+  /* 선택 상태의 연한 테두리 — 컬리 퍼플에 몽타주와 같은 알파(0x47) */
+  --color-primary-line: #8B5CF647;
+  --color-warning-bg: #FF920014;
+  --color-warning-text: #D17600;
+  --color-danger-bg: #FF424214;
+  --color-danger-text: #E52222;
+  --color-disable-bg: #F4F4F5;
+  --color-text-disable: #37383C29;
+
+  --header-height: 60px;
+  --sidebar-width: 328px;
+  --history-height: 190px;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font-family);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+input, textarea, button, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+button {
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* 슬라이더 — 포인트 컬러 통일 */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-border-strong);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 1px 3px rgba(20, 20, 30, 0.18);
+  cursor: pointer;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #DDDEE4;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C6C8D0;
+  background-clip: content-box;
+}
+
+/* 투명 배경 확인용 체커 — 배경을 지정하지 않았을 때만 쓴다 */
+.preview-checker {
+  background-image:
+    linear-gradient(45deg, #EAEAEE 25%, transparent 25%),
+    linear-gradient(-45deg, #EAEAEE 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #EAEAEE 75%),
+    linear-gradient(-45deg, transparent 75%, #EAEAEE 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* 입력 유도 문구 — 흐린 그레이 */
+input::placeholder, textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+/* 타이포 스케일 — 몽타주 빌더와 동일 (px/line/letter-spacing 실측값) */
+.ty-heading2  { font-size: 20px; line-height: 28px; letter-spacing: -0.012em; }
+.ty-headline2 { font-size: 17px; line-height: 24px; letter-spacing: 0em; }
+.ty-label1    { font-size: 14px; line-height: 20px; letter-spacing: 0.0145em; }
+.ty-label2    { font-size: 13px; line-height: 18px; letter-spacing: 0.0194em; }
+.ty-caption1  { font-size: 12px; line-height: 16px; letter-spacing: 0.0252em; }
+.ty-caption2  { font-size: 11px; line-height: 14px; letter-spacing: 0.0311em; }

@@ -1,0 +1,8 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "banner-generator-montage", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "banner-generator-montage", "run", "dev"], "port": 5174 },
+    { "name": "banner-generator", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "banner-generator", "run", "dev"], "port": 5173 },
+    { "name": "svg-preview", "runtimeExecutable": "node", "runtimeArgs": ["_preview_server.js"], "port": 8731 }
+  ]
+}
